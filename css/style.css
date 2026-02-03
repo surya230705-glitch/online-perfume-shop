@@ -1,0 +1,89 @@
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero {
+  padding: 80px 0;
+}
+
+.hero-title {
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.hero-text {
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.hero-img {
+  max-width: 100%;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+.card img {
+  height: 220px;
+  object-fit: contain;
+}
+
+
+ul li {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+.payment-bg {
+  background: linear-gradient(to right, #fff0f3, #ffe6ea);
+}
+
+.payment-card {
+  background: #fff;
+  padding: 30px;
+  width: 380px;
+  border-radius: 15px;
+}
+
+.payment-card h3 {
+  font-weight: bold;
+}
+
+.form-control {
+  border-radius: 10px;
+}
+.perfume-card img {
+  height: 220px;
+  object-fit: contain;
+  padding: 15px;
+}
+
+.perfume-card {
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.perfume-card:hover {
+  transform: translateY(-10px);
+}
+.payment-bg {
+  background: linear-gradient(to right, #fff1f4, #ffe6eb);
+}
+
+.payment-card {
+  background: #ffffff;
+  padding: 30px;
+  width: 380px;
+  border-radius: 16px;
+}
+
+.payment-card h3 {
+  font-weight: bold;
+}
+
+.form-control {
+  border-radius: 10px;
+}

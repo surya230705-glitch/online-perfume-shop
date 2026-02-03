@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | Perfume Store</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="payment-bg">
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="payment-card shadow-lg p-4 bg-white rounded" style="width:350px;">
+
+    <h3 class="text-center mb-2">💳 Payment Page</h3>
+    <p class="text-center text-muted">Online or Offline Payment</p>
+
+    <!-- USER DETAILS -->
+    <input type="text" id="name" class="form-control mb-3" placeholder="Full Name">
+    <input type="text" id="mobile" class="form-control mb-3" placeholder="Mobile Number">
+
+    <!-- PAYMENT MODE -->
+    <label class="fw-bold mb-1">Select Payment Method</label>
+    <select class="form-control mb-3" id="paymentMode" onchange="changePayment()">
+      <option value="">-- Select --</option>
+      <option value="online">Online Payment</option>
+      <option value="offline">Cash on Delivery</option>
+    </select>
+
+    <!-- ONLINE OPTIONS -->
+    <div id="onlineBox" style="display:none;">
+      <select class="form-control mb-3">
+        <option>GPay</option>
+        <option>PhonePe</option>
+        <option>Paytm</option>
+        <option>UPI</option>
+      </select>
+    </div>
+
+    <!-- OFFLINE TEXT -->
+    <div id="offlineBox" style="display:none;">
+      <p class="text-success mb-3">
+        🚚 Pay cash when the product is delivered.
+      </p>
+    </div>
+
+    <!-- BUTTON -->
+    <button type="button" class="btn btn-danger w-100" onclick="orderSuccess()">
+      Place Order 🛍️
+    </button>
+
+  </div>
+</div>
+
+<script>
+  function changePayment() {
+    let mode = document.getElementById("paymentMode").value;
+
+    document.getElementById("onlineBox").style.display = "none";
+    document.getElementById("offlineBox").style.display = "none";
+
+    if (mode === "online") {
+      document.getElementById("onlineBox").style.display = "block";
+    } 
+    else if (mode === "offline") {
+      document.getElementById("offlineBox").style.display = "block";
+    }
+  }
+
+  function orderSuccess() {
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let mode = document.getElementById("paymentMode").value;
+
+    if (name === "" || mobile === "" || mode === "") {
+      alert("⚠️ Please fill all details before placing order!");
+      return;
+    }
+
+    alert(
+      "✅ Order placed successfully!\n\n" +
+      "Name: " + name + "\n" +
+      "Mobile: " + mobile + "\n" +
+      "Payment: " + mode.toUpperCase() + "\n\n" +
+      "Thank you for shopping with us 💖"
+    );
+  }
+</script>
+
+</body>
+</html>

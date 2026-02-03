@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | Perfume Store</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold">🌸 Perfume</a>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+      <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- CONTACT SECTION -->
+<section class="container py-5">
+  <div class="row align-items-center">
+
+    <!-- LEFT -->
+    <div class="col-md-5">
+      <h2 class="fw-bold mb-3">📞 Contact Us</h2>
+      <p>We’d love to hear from you 💖</p>
+
+      <p>👤 <strong>Name:</strong> Surya</p>
+      <p>📱 <strong>Phone:</strong> 8428708823</p>
+      <p>📧 <strong>Email:</strong> surya02@gmail.com</p>
+      <p>📍 <strong>Address:</strong> India 🇮🇳</p>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-7">
+      <div class="card shadow p-4">
+        <h4 class="text-center mb-3">💌 Send Message</h4>
+
+        <input type="text" id="name" class="form-control mb-3" placeholder="Your Name">
+        <input type="email" id="email" class="form-control mb-3" placeholder="Your Email">
+        <input type="text" id="phone" class="form-control mb-3" placeholder="Phone Number">
+        <textarea id="message" class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+
+        <button type="button" class="btn btn-danger w-100" onclick="sendMessage()">
+          Send Message 🚀
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ✅ JAVASCRIPT -->
+<script>
+  function sendMessage() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    if (name === "" || email === "" || phone === "" || message === "") {
+      alert("⚠️ Please fill all fields before sending!");
+      return;
+    }
+
+    alert(
+      "✅ Message Sent Successfully!\n\n" +
+      "Name: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Phone: " + phone + "\n\n" +
+      "We will contact you soon 💖"
+    );
+
+    // Clear form
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("message").value = "";
+  }
+</script>
+
+</body>
+</html>
